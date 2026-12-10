@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Pessoas | Sistema SGE</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>SGE</h2>
+            <p>Sistema de Empréstimos</p>
+        </div>
+        <nav class="menu">
+            <a href="index.html"><span>▦</span> Dashboard</a>
+            <a href="equipamentos.html"><span>▣</span> Equipamentos</a>
+            <a href="pessoas.html" class="ativo somente-admin"><span>♙</span> Pessoas</a>
+            <a href="emprestimos.html"><span>▤</span> Empréstimos</a>
+            <a href="atrasados.html"><span>◷</span> Atrasados</a>
+        </nav>
+        <div class="menu-inferior">
+            <form action="/logout" method="post">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </aside>
+    <main class="conteudo">
+        <header class="topo">
+            <div>
+                <h1>Gerenciamento de Pessoas</h1>
+                <p id="usuarioLogado">Carregando usuário...</p>
+            </div>
+        </header>
+
+        <section class="somente-admin">
+            <h2>Cadastrar pessoa e acesso</h2>
+            <p>O cadastro cria também uma conta de usuário comum vinculada à matrícula informada.</p>
+            <form id="formPessoa" class="form-pessoa" onsubmit="event.preventDefault(); adicionarPessoa();">
+                <div class="campo">
+                    <label for="nomePessoa">Nome completo</label>
+                    <input type="text" id="nomePessoa" placeholder="Nome da pessoa" required>
+                </div>
+                <div class="campo">
+                    <label for="matriculaPessoa">Matrícula</label>
+                    <input type="text" id="matriculaPessoa" placeholder="Matrícula" required>
+                </div>
+                <div class="campo">
+                    <label for="emailPessoa">E-mail</label>
+                    <input type="email" id="emailPessoa" placeholder="exemplo@email.com" required>
+                </div>
+                <div class="campo">
+                    <label for="nomeUsuarioPessoa">Nome de usuário para login</label>
+                    <input type="text" id="nomeUsuarioPessoa" minlength="3" maxlength="50" autocomplete="off" required>
+                </div>
+                <div class="campo">
+                    <label for="senhaPessoa">Senha de acesso</label>
+                    <input type="password" id="senhaPessoa" minlength="6" maxlength="72" autocomplete="new-password" required>
+                </div>
+                <button type="submit">Cadastrar pessoa e acesso</button>
+            </form>
+            <p class="dica">A senha deve ter entre 6 e 72 caracteres. A conta será criada como usuário comum.</p>
+        </section>
+
+        <section class="somente-admin">
+            <h2>Pessoas cadastradas</h2>
+            <button type="button" onclick="listarPessoas()">Consultar pessoas</button>
+            <div id="listaPessoas" class="lista"></div>
+        </section>
+
+        <section class="somente-admin">
+            <h2>Gerenciar usuários</h2>
+            <button type="button" onclick="listarUsuarios()">Consultar usuários cadastrados</button>
+            <div id="listaUsuarios" class="lista"></div>
+            <h3>Cadastrar usuário manualmente</h3>
+            <form id="formUsuario" onsubmit="event.preventDefault(); adicionarUsuario();">
+                <label for="nomeNovoUsuario">Nome de usuário</label>
+                <input type="text" id="nomeNovoUsuario" maxlength="50" autocomplete="off" required>
+                <label for="senhaNovoUsuario">Senha (mínimo 6 caracteres)</label>
+                <input type="password" id="senhaNovoUsuario" minlength="6" autocomplete="new-password" required>
+                <label for="perfilNovoUsuario">Perfil</label>
+                <select id="perfilNovoUsuario" onchange="atualizarCampoMatriculaUsuario()">
+                    <option value="USUARIO">Usuário comum</option>
+                    <option value="ADMIN">Administrador</option>
+                </select>
+                <label for="matriculaNovoUsuario">Matrícula vinculada</label>
+                <input type="text" id="matriculaNovoUsuario" maxlength="30">
+                <button type="submit">Cadastrar usuário</button>
+            </form>
+            <p class="dica">Usuários comuns precisam estar vinculados a uma pessoa cadastrada. Administradores podem ficar sem matrícula.</p>
+        </section>
+    </main>
+</body>
+</html>
