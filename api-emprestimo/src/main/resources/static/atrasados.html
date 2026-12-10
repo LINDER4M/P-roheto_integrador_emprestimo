@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Empréstimos Atrasados | Sistema SGE</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>SGE</h2>
+            <p>Sistema de Empréstimos</p>
+        </div>
+        <nav class="menu">
+            <a href="index.html"><span>▦</span> Dashboard</a>
+            <a href="equipamentos.html"><span>▣</span> Equipamentos</a>
+            <a href="pessoas.html" class="somente-admin"><span>♙</span> Pessoas</a>
+            <a href="emprestimos.html"><span>▤</span> Empréstimos</a>
+            <a href="atrasados.html" class="ativo"><span>◷</span> Atrasados</a>
+        </nav>
+        <div class="menu-inferior">
+            <form action="/logout" method="post">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </aside>
+    <main class="conteudo">
+        <header class="topo">
+            <div>
+                <h1>Empréstimos Atrasados</h1>
+                <p id="usuarioLogado">Carregando usuário...</p>
+            </div>
+        </header>
+
+        <section id="emprestimosAtrasados">
+            <h2>Controle de atrasos</h2>
+            <p>Consulte os empréstimos que ainda não foram devolvidos e ultrapassaram o prazo de devolução.</p>
+            <button type="button" onclick="listarEmprestimosAtrasados()">Consultar empréstimos atrasados</button>
+            <div id="listaEmprestimosAtrasados" class="lista"></div>
+        </section>
+    </main>
+</body>
+</html>
