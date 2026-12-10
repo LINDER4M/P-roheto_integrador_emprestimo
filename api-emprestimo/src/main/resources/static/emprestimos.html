@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Empréstimos | Sistema SGE</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>SGE</h2>
+            <p>Sistema de Empréstimos</p>
+        </div>
+        <nav class="menu">
+            <a href="index.html"><span>▦</span> Dashboard</a>
+            <a href="equipamentos.html"><span>▣</span> Equipamentos</a>
+            <a href="pessoas.html" class="somente-admin"><span>♙</span> Pessoas</a>
+            <a href="emprestimos.html" class="ativo"><span>▤</span> Empréstimos</a>
+            <a href="atrasados.html"><span>◷</span> Atrasados</a>
+        </nav>
+        <div class="menu-inferior">
+            <form action="/logout" method="post">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </aside>
+    <main class="conteudo">
+        <header class="topo">
+            <div>
+                <h1>Gerenciamento de Empréstimos</h1>
+                <p id="usuarioLogado">Carregando usuário...</p>
+            </div>
+        </header>
+
+        <section id="novoEmprestimo">
+            <h2>Novo empréstimo</h2>
+            <p>Preencha os dados para registrar a retirada de um equipamento.</p>
+            <form id="formEmprestimo" onsubmit="event.preventDefault(); adicionarEmprestimo();">
+                <label for="equipamentoEmprestimo">ID do equipamento</label>
+                <input type="number" id="equipamentoEmprestimo" placeholder="Digite o ID do equipamento" min="1" step="1" required>
+
+                <label for="matriculaEmprestimo">Matrícula da pessoa</label>
+                <input type="text" id="matriculaEmprestimo" placeholder="Digite a matrícula" required>
+
+                <label for="dataEmprestimo">Data do empréstimo</label>
+                <input type="date" id="dataEmprestimo" required>
+
+                <label for="prazoDevolucao">Prazo de devolução</label>
+                <input type="date" id="prazoDevolucao" required>
+
+                <button type="submit">Realizar empréstimo</button>
+            </form>
+            <p class="dica">Usuários comuns só podem registrar empréstimos para a própria matrícula.</p>
+        </section>
+
+        <section id="emprestimosAtivos">
+            <h2>Empréstimos e histórico</h2>
+            <button type="button" onclick="listarEmprestimos()">Consultar empréstimos</button>
+            <div id="listaEmprestimos" class="lista"></div>
+        </section>
+    </main>
+</body>
+</html>
