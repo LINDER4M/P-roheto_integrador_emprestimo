@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Equipamentos | Sistema SGE</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>SGE</h2>
+            <p>Sistema de Empréstimos</p>
+        </div>
+        <nav class="menu">
+            <a href="index.html"><span>▦</span> Dashboard</a>
+            <a href="equipamentos.html" class="ativo"><span>▣</span> Equipamentos</a>
+            <a href="pessoas.html" class="somente-admin"><span>♙</span> Pessoas</a>
+            <a href="emprestimos.html"><span>▤</span> Empréstimos</a>
+            <a href="atrasados.html"><span>◷</span> Atrasados</a>
+        </nav>
+        <div class="menu-inferior">
+            <form action="/logout" method="post">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    </aside>
+    <main class="conteudo">
+        <header class="topo">
+            <div>
+                <h1>Equipamentos</h1>
+                <p id="usuarioLogado">Carregando usuário...</p>
+            </div>
+        </header>
+
+        <p class="descricao-pagina">Gerencie e consulte os equipamentos disponíveis para empréstimo.</p>
+
+        <div class="resumo-equipamentos">
+            <div class="card-equipamento">
+                <h3>Total de equipamentos</h3>
+                <p id="totalEquipamentos">—</p>
+            </div>
+            <div class="card-equipamento">
+                <h3>Disponíveis</h3>
+                <p id="disponiveisEquipamentos">—</p>
+            </div>
+            <div class="card-equipamento">
+                <h3>Indisponíveis / emprestados</h3>
+                <p id="emprestadosEquipamentos">—</p>
+            </div>
+        </div>
+
+        <section class="somente-admin">
+            <h2>Cadastrar equipamento</h2>
+            <form id="formEquipamento" class="form-equipamento"
+                  onsubmit="event.preventDefault(); adicionarEquipamento();">
+                <div class="campo-equipamento">
+                    <label for="nomeEquipamento">Nome do equipamento</label>
+                    <input type="text" id="nomeEquipamento" placeholder="Ex.: Notebook Dell" required>
+                </div>
+                <div class="campo-equipamento">
+                    <label for="tipoEquipamento">Tipo do equipamento</label>
+                    <select id="tipoEquipamento" required>
+                        <option value="">Selecione</option>
+                        <option value="Notebook">Notebook</option>
+                        <option value="Projetor">Projetor</option>
+                        <option value="Periférico">Periférico</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+                <div class="campo-equipamento">
+                    <label for="disponivelEquipamento">Disponibilidade inicial</label>
+                    <select id="disponivelEquipamento">
+                        <option value="true">Disponível</option>
+                        <option value="false">Indisponível</option>
+                    </select>
+                </div>
+                <button type="submit" class="botao-cadastrar">Cadastrar equipamento</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Equipamentos cadastrados</h2>
+            <div class="barra-acoes">
+                <input type="search" id="pesquisarEquipamento" placeholder="Pesquisar equipamento..." aria-label="Pesquisar equipamento">
+                <button type="button" onclick="listarEquipamentos()">Atualizar lista</button>
+            </div>
+            <div class="tabela-container">
+                <table class="tabela-equipamentos">
+                    <thead>
+                        <tr><th>ID</th><th>Equipamento</th><th>Tipo</th><th>Status</th><th>Ações</th></tr>
+                    </thead>
+                    <tbody id="listaEquipamentos"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
