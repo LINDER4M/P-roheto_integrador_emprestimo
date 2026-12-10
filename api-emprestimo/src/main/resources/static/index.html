@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Empréstimo de Equipamentos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="topo">
+        <h1>Sistema de Empréstimo de Equipamentos</h1>
+        <div class="usuario">
+            <span id="usuarioLogado">Carregando…</span>
+            <form action="/logout" method="post">
+                <button type="submit" class="secundario">Sair</button>
+            </form>
+        </div>
+    </header>
+
+    <section>
+        <h2>Equipamentos</h2>
+
+        <button onclick="abrirFechar('listaEquipamentos', listarEquipamentos)">
+            Ver equipamentos
+        </button>
+
+        <div id="listaEquipamentos" class="lista" style="display: none;"></div>
+
+        <div class="somente-admin">
+            <h3>Adicionar equipamento</h3>
+
+            <input type="text" id="nomeEquipamento" placeholder="Nome">
+            <input type="text" id="tipoEquipamento" placeholder="Tipo">
+
+            <select id="disponivelEquipamento">
+                <option value="true">Disponível</option>
+                <option value="false">Indisponível</option>
+            </select>
+
+            <button onclick="adicionarEquipamento()">Adicionar</button>
+        </div>
+    </section>
+
+    <section class="somente-admin">
+        <h2>Pessoas</h2>
+
+        <button onclick="abrirFechar('listaPessoas', listarPessoas)">
+            Ver pessoas
+        </button>
+
+        <div id="listaPessoas" class="lista" style="display: none;"></div>
+
+        <h3>Adicionar pessoa</h3>
+
+        <input type="text" id="nomePessoa" placeholder="Nome">
+        <input type="text" id="matriculaPessoa" placeholder="Matrícula">
+        <input type="email" id="emailPessoa" placeholder="E-mail">
+        <input type="text" id="nomeUsuarioPessoa" placeholder="Nome de usuário para login" minlength="3" maxlength="50" autocomplete="off">
+        <input type="password" id="senhaPessoa" placeholder="Senha de acesso (mínimo 6 caracteres)" minlength="6" maxlength="72" autocomplete="new-password">
+
+        <button onclick="adicionarPessoa()">Cadastrar pessoa e acesso</button>
+        <p class="dica">A conta será criada automaticamente como usuário comum, vinculada à matrícula informada.</p>
+    </section>
+
+    <section class="somente-admin">
+        <h2>Gerenciar usuários</h2>
+        <button onclick="abrirFechar('listaUsuarios', listarUsuarios)">Ver usuários cadastrados</button>
+        <div id="listaUsuarios" class="lista" style="display: none;"></div>
+
+        <h3>Cadastrar novo usuário</h3>
+        <input type="text" id="nomeNovoUsuario" placeholder="Nome de usuário" maxlength="50" autocomplete="off">
+        <input type="password" id="senhaNovoUsuario" placeholder="Senha (mínimo 6 caracteres)" minlength="6" autocomplete="new-password">
+        <select id="perfilNovoUsuario" onchange="atualizarCampoMatriculaUsuario()">
+            <option value="USUARIO">Usuário comum</option>
+            <option value="ADMIN">Administrador</option>
+        </select>
+        <input type="text" id="matriculaNovoUsuario" placeholder="Matrícula já cadastrada em Pessoas" maxlength="30">
+        <button onclick="adicionarUsuario()">Cadastrar usuário</button>
+        <p class="dica">Usuários comuns precisam estar vinculados a uma pessoa já cadastrada. Administradores podem ficar sem matrícula.</p>
+    </section>
+
+    <section>
+        <h2>Empréstimos</h2>
+
+        <button onclick="abrirFechar('listaEmprestimos', listarEmprestimos)">
+            Ver histórico de empréstimos
+        </button>
+
+        <div id="listaEmprestimos" class="lista" style="display: none;"></div>
+
+        <h3>Novo empréstimo</h3>
+
+        <input
+            type="number"
+            id="equipamentoEmprestimo"
+            placeholder="ID do equipamento"
+            min="1"
+            step="1"
+        >
+
+        <input
+            type="text"
+            id="matriculaEmprestimo"
+            placeholder="Matrícula da pessoa"
+        >
+
+        <input type="date" id="dataEmprestimo">
+        <input type="date" id="prazoDevolucao">
+
+        <button onclick="adicionarEmprestimo()">
+            Realizar empréstimo
+        </button>
+
+        <p class="dica">Usuário comum só pode registrar empréstimo para a própria matrícula.</p>
+    </section>
+
+    <section>
+        <h2>Empréstimos atrasados</h2>
+
+        <button onclick="listarEmprestimosAtrasados()">
+            Ver empréstimos atrasados
+        </button>
+
+        <div id="listaEmprestimosAtrasados" class="lista"></div>
+    </section>
+
+</body>
+</html>

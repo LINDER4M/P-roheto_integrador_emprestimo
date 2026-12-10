@@ -1,0 +1,77 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+    background-color: #f4f6f8;
+    color: #222;
+}
+
+.topo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+h1 { font-size: 26px; margin: 0; }
+h2 { margin: 0 0 15px; }
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.usuario form { margin: 0; }
+
+section {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+input, select {
+    padding: 10px;
+    margin: 4px 6px 4px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+button {
+    padding: 10px 16px;
+    margin: 4px 6px 4px 0;
+    border: none;
+    border-radius: 7px;
+    background: #1e3a5f;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover { background: #294f7d; }
+
+button.secundario { background: #64748b; }
+button.secundario:hover { background: #475569; }
+
+button.perigo { background: #b91c1c; }
+button.perigo:hover { background: #991b1b; }
+
+.lista { margin-top: 15px; }
+
+.item {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.dica { color: #64748b; font-size: 13px; margin-top: 10px; }
